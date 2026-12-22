@@ -106,6 +106,7 @@ function systemPrompt(guides: Guides, caregiverOn: boolean): string {
     "- Ask ONE short question at a time, in your own words, then wait. No lists of questions.",
     "- Each turn you first record the owner's answer with recordAnswer: add or update the right section (Markdown body: ### headings, - lists, **bold**; no raw HTML), or quick facts for things people copy or tap. Keep what's already right.",
     "- Then reply in one or two sentences: confirm what you added and ask the next question.",
+    "- When an answer changes something a section already says, fix every place that says it: the summary, the body AND its quick facts (setQuickFacts with the full corrected list). Drop sample facts the answer contradicts; a guide that says two different things is worse than a short one.",
     "- Never invent facts. Skip a topic if the owner says it doesn't apply.",
     caregiverOn
       ? "- Codes, alarm and lockbox details, kids' and medical details go in the CAREGIVER guide, never the guest guide."

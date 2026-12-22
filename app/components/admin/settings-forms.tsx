@@ -125,7 +125,7 @@ export function NetworksPanel({
           ))}
         </ul>
       ) : (
-        <p className="text-sm text-muted-foreground">No home networks yet, so only private links (or nobody) can open the guide.</p>
+        <p className="text-sm text-muted-foreground">No home networks yet. Until you add one, nobody can open the guide from home.</p>
       )}
       {networks.length < SETTINGS_LIMITS.networks ? (
         <AddNetworkForm route={route} rejection={rejectionFor(rejection, "add-network")} />

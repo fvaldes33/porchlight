@@ -111,9 +111,10 @@ export default function InterviewPanel({ initial, caregiverOn, inSetup }: { init
   const thinking = busy && !(last?.role === "assistant" && last.parts.some((part) => part.type === "text" && part.text.trim() !== ""));
   const answered = messages.some((message) => message.role === "user");
 
+  // Full height: the 3.5rem header, plus the inset's 0.5rem margin above and below from md up.
   return (
-    <div className="grid min-h-[calc(100dvh-3.5rem)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
-      <section aria-label="Interview" className="flex min-h-[60dvh] flex-col border-b lg:h-[calc(100dvh-3.5rem)] lg:border-r lg:border-b-0">
+    <div className="grid min-h-[calc(100dvh-3.5rem)] md:min-h-[calc(100dvh-4.5rem)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
+      <section aria-label="Interview" className="flex min-h-[60dvh] flex-col border-b lg:h-[calc(100dvh-4.5rem)] lg:border-r lg:border-b-0">
         <header className="shrink-0 border-b px-5 py-4">
           <p className="sign-tag w-fit">Setup · Interview</p>
           <h1 className="mt-2 font-heading text-3xl leading-none">Tell me about your house</h1>
@@ -156,7 +157,7 @@ export default function InterviewPanel({ initial, caregiverOn, inSetup }: { init
         />
       </section>
 
-      <section aria-label="Your guide so far" className="flex flex-col bg-muted/40 lg:h-[calc(100dvh-3.5rem)]">
+      <section aria-label="Your guide so far" className="flex flex-col bg-muted/40 lg:h-[calc(100dvh-4.5rem)]">
         <div className="min-h-0 flex-1 overflow-y-auto px-5 py-6 sm:px-8">
           <p className="sign-label text-muted-foreground">Your guide so far</p>
           <p className="mt-1 font-heading text-4xl leading-none">{interview.guides.guest.title}</p>

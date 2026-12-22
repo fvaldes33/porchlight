@@ -72,8 +72,9 @@ export async function action({ request, context }: Route.ActionArgs) {
   return adminAction(request, env);
 }
 
-export function meta() {
-  return [{ title: "Edit guide" }];
+export function meta({ loaderData }: Route.MetaArgs) {
+  const view = loaderData?.unlocked ? loaderData.view : "edit";
+  return [{ title: VIEW_LABEL[view] }];
 }
 
 const VIEW_LABEL: Record<AdminView, string> = {

@@ -51,7 +51,9 @@ export default function GuideLayout({ loaderData }: Route.ComponentProps) {
   for (let i = matches.length - 1; i >= 0; i--) {
     const match = matches[i]!;
     const handle = match.handle as GuideHandle | undefined;
-    if (handle?.crumbs) {
+    // A route whose loader threw (a 404, say) shows the plain guest crumb: a
+    // switched-off caregiver guide must not show up as "Caregiver › Locked".
+    if (handle?.crumbs && match.loaderData !== undefined) {
       crumbs = handle.crumbs(match.loaderData);
       break;
     }

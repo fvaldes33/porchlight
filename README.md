@@ -28,6 +28,7 @@
 ## Contents
 
 - [Quick start](#quick-start)
+- [Updating](#updating)
 - [Who can open the guide](#who-can-open-the-guide)
 - [Configuration](#configuration)
 - [Editing the guide](#editing-the-guide)
@@ -65,6 +66,25 @@ Then open `/admin` and follow the wizard:
 Until you finish, the guide shows "This guide isn't set up yet" to everyone, home network included.
 
 **Your own domain (optional):** in the Cloudflare dashboard, Workers & Pages → porchlight → Settings → Domains & Routes → Add → Custom domain. Deploys leave it in place, because `wrangler.jsonc` lists no routes.
+
+## Updating
+
+The Deploy button copies this repo into your GitHub account (a copy, not a fork) and redeploys on every push to that copy. To pull in new Porchlight versions, link your copy to this repo once, then merge:
+
+```sh
+git clone https://github.com/<you>/<your-copy>.git && cd <your-copy>
+git remote add upstream https://github.com/fvaldes33/porchlight.git
+git fetch upstream
+
+# Once: record which Porchlight version your copy started from. `-s ours` keeps
+# every file of yours (your Worker name and database_id in wrangler.jsonc).
+git merge -s ours --allow-unrelated-histories -m "Link to upstream Porchlight" \
+  $(git rev-list -1 --before="<the day you deployed>" upstream/main)
+
+# Every update after that:
+git merge upstream/main
+git push    # redeploys, and applies any new database migrations
+```
 
 ## Who can open the guide
 

@@ -103,6 +103,9 @@ export async function settingsAction(intent: string, form: URLSearchParams, env:
     case "add-network": {
       const parsed = NetworkFormSchema.safeParse({ label: form.get("label") ?? "", entry: form.get("entry") ?? "" });
       if (!parsed.success) return reject(intent, form, "The network wasn't added.", fieldErrors(parsed.error.issues));
+      // Networks are read along with the settings row: make sure it exists
+      // (a fresh install has none until its first settings save).
+      await saveSettings(withDb, {});
       const result = await addNetwork(d1, parsed.data.label, parsed.data.entry);
       if (!result.ok) {
         const message = {

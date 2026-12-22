@@ -131,7 +131,9 @@ const cache = new WeakMap<D1Database, { at: number; stored: Settings | null }>()
 export async function loadSettings(env: SettingsEnv, { fresh = false, now = Date.now() } = {}): Promise<Settings> {
   if (!env.DB) return settingsFromEnv(env);
   const hit = cache.get(env.DB);
-  const cached = !fresh && hit !== undefined && now - hit.at < CACHE_MS;
+  // Until setup is finished every read goes to D1, so finishing it opens the
+  // guide everywhere at once rather than isolate by isolate.
+  const cached = !fresh && hit !== undefined && hit.stored?.setupComplete === true && now - hit.at < CACHE_MS;
   let stored = cached ? hit.stored : null;
   if (!cached) {
     stored = await readStored(database(env.DB));

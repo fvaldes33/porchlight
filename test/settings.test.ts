@@ -176,6 +176,14 @@ describe("setup", () => {
     expect([atHome.status, stranger.status]).toEqual([200, 403]);
   });
 
+  test("“This is my home network” before any other setting is saved still sticks", async () => {
+    const site = await freshSite();
+    await site.post({ intent: "add-network", next: "setup", step: "access", label: "Home", entry: HOME_IPV4 });
+    const loaded = await site.load();
+    expect(loaded.settings.networks.map((network) => network.entry)).toEqual([HOME_IPV4]);
+    expect(loaded.settings).toMatchObject({ setupComplete: false, here: { saved: true } });
+  });
+
   test("a blank start empties both guides but keeps the house's name and Wi-Fi", async () => {
     const site = await freshSite();
     await site.post({ intent: "setup-house", next: "setup", title: "Flat 4", "wifi.network": "Flat4", "wifi.password": "" });

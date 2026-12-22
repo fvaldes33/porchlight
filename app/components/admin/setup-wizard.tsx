@@ -253,7 +253,7 @@ function AccessStep({ settings, rejection }: { settings: SettingsView; rejection
             nobody && settings.mode !== "public" ? (
               <p className="inline-flex items-center gap-2 text-sm text-muted-foreground">
                 <TriangleAlert className="size-4 text-destructive" aria-hidden="true" />
-                No home network yet: only private links will work.
+                No home network yet: unless you pick “Anyone”, nobody gets in from home.
               </p>
             ) : undefined
           }

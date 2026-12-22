@@ -157,8 +157,10 @@ export async function adminLoader(request: Request, env: AdminEnv): Promise<Admi
   const unlocked = await isAdminUnlocked(request, env);
   if (!unlocked) return { unlocked: false };
   // Content is only read after the admin cookie verified.
-  const imported = await importEnvSettings(env);
-  const settings = await loadSettings(env, { fresh: imported });
+  // Always fresh: a write clears only its own isolate's cache, and the
+  // redirect after it may land on another isolate.
+  await importEnvSettings(env);
+  const settings = await loadSettings(env, { fresh: true });
   const staysDb = settings.accessMode === "invite" ? env.DB : undefined;
   const origin = new URL(request.url).origin;
   const secret = env.SESSION_SECRET ?? "";
